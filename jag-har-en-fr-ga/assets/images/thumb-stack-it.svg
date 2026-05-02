@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Stack It thumbnail</title>
+  <desc id="desc">A tower of colorful blocks with one block falling into place.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#111827"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-opacity=".32"/></filter>
+  </defs>
+  <rect width="960" height="540" rx="34" fill="url(#bg)"/>
+  <circle cx="250" cy="116" r="160" fill="#ffc857" opacity=".12"/>
+  <circle cx="704" cy="420" r="190" fill="#58c7d8" opacity=".12"/>
+  <text x="480" y="120" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="70" font-weight="900">Stack It</text>
+  <g filter="url(#shadow)">
+    <rect x="350" y="396" width="260" height="44" rx="12" fill="#58c7d8"/>
+    <rect x="374" y="344" width="212" height="44" rx="12" fill="#52d273"/>
+    <rect x="392" y="292" width="176" height="44" rx="12" fill="#ffc857"/>
+    <rect x="408" y="240" width="144" height="44" rx="12" fill="#ff6f91"/>
+    <rect x="500" y="178" width="144" height="44" rx="12" fill="#8b5cf6" transform="rotate(-8 572 200)"/>
+  </g>
+  <path d="M392 472h176" stroke="#fff" stroke-opacity=".16" stroke-width="10" stroke-linecap="round"/>
+</svg>

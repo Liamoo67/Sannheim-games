@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">How Expensive Is Your Taste thumbnail</title>
+  <desc id="desc">Premium split-screen luxury quiz card.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#1b1024"/><stop offset="1" stop-color="#10111a"/></linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="34" fill="url(#bg)"/>
+  <text x="480" y="100" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="48" font-weight="900">How Expensive Is Your Taste?</text>
+  <g transform="translate(110 170)">
+    <rect width="160" height="210" rx="24" fill="#ff6f91" opacity=".9"/>
+    <text x="80" y="128" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="72">⌚</text>
+  </g>
+  <g transform="translate(310 170)">
+    <rect width="160" height="210" rx="24" fill="#58c7d8" opacity=".9"/>
+    <text x="80" y="128" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="72">🏎</text>
+  </g>
+  <g transform="translate(510 170)">
+    <rect width="160" height="210" rx="24" fill="#ffc857" opacity=".95"/>
+    <text x="80" y="128" text-anchor="middle" fill="#10111a" font-family="Inter,Arial,sans-serif" font-size="72">✈</text>
+  </g>
+  <g transform="translate(710 170)">
+    <rect width="160" height="210" rx="24" fill="#52d273" opacity=".9"/>
+    <text x="80" y="128" text-anchor="middle" fill="#10111a" font-family="Inter,Arial,sans-serif" font-size="72">◆</text>
+  </g>
+  <text x="480" y="446" text-anchor="middle" fill="#ffc857" font-family="Inter,Arial,sans-serif" font-size="42" font-weight="900">BILLIONAIRE TASTE?</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Make Your Own Flag thumbnail</title>
+  <desc id="desc">A colorful waving flag creator card.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#061b2b"/><stop offset="1" stop-color="#10111a"/></linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="34" fill="url(#bg)"/>
+  <text x="480" y="114" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="58" font-weight="900">Make Your Own Flag</text>
+  <line x1="250" y1="178" x2="250" y2="430" stroke="#eaf2ff" stroke-width="14" stroke-linecap="round"/>
+  <path d="M260 184c118-42 218 42 342 0v186c-124 42-224-42-342 0z" fill="#58c7d8"/>
+  <path d="M260 246c118-42 218 42 342 0v62c-124 42-224-42-342 0z" fill="#ffc857"/>
+  <path d="M260 308c118-42 218 42 342 0v62c-124 42-224-42-342 0z" fill="#ff6f91"/>
+  <circle cx="428" cy="278" r="48" fill="#fff" opacity=".92"/>
+  <text x="428" y="295" text-anchor="middle" fill="#10111a" font-family="Inter,Arial,sans-serif" font-size="54">★</text>
+  <rect x="666" y="222" width="66" height="66" rx="16" fill="#52d273"/>
+  <rect x="750" y="222" width="66" height="66" rx="16" fill="#ffc857"/>
+  <rect x="666" y="308" width="66" height="66" rx="16" fill="#ff6f91"/>
+  <rect x="750" y="308" width="66" height="66" rx="16" fill="#58c7d8"/>
+</svg>

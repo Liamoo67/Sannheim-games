@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sannheim games</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310111a'/%3E%3Ccircle cx='32' cy='30' r='18' fill='%23ffc857'/%3E%3Cpath d='M35 10 22 35h10l-3 19 14-28H32z' fill='%23ff6f91'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <section class="screen start-screen active" id="start-screen" aria-labelledby="start-title">
+        <div class="floating-icons" aria-hidden="true">
+          <span>💸</span>
+          <span>👕</span>
+          <span>🚀</span>
+          <span>🎮</span>
+          <span>✦</span>
+          <span>🏦</span>
+        </div>
+        <div class="start-hero">
+          <div class="logo-scene" aria-hidden="true">
+            <span class="coin coin-one"></span>
+            <span class="coin coin-two"></span>
+            <span class="coin coin-three"></span>
+            <span class="bolt"></span>
+          </div>
+          <p class="eyebrow">Premium game hub</p>
+          <h1 id="start-title">Sannheim games</h1>
+          <p class="start-tagline">Choose your game. Build your world. Spend, create and play.</p>
+          <button class="play-button" id="play-button">Play</button>
+          <button class="dev-menu-button" id="dev-menu-button" type="button">
+            <span>Upcoming Games</span>
+          </button>
+          <button class="admin-button" id="admin-button" type="button">Admin</button>
+        </div>
+      </section>
+
+      <section class="screen menu-screen" id="menu-screen" aria-labelledby="menu-title">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Sannheim games</p>
+            <h2 id="menu-title">Välj spel</h2>
+          </div>
+          <button class="small-button" id="home-button">Hem</button>
+        </header>
+
+        <div class="game-list" id="game-list">
+          <button class="game-card" id="open-clicker">
+            <img src="assets/images/thumb-pengabanken.svg" alt="Pengabanken med sedlar, valv och guld">
+            <span>
+              <strong>Pengabanken</strong>
+              <small>Klicka på sedeln, bygg banken, levla och gör rebirth.</small>
+              <em>Spela</em>
+            </span>
+          </button>
+          <button class="game-card" id="open-spend">
+            <img src="assets/images/thumb-elon-spend.svg" alt="Lyx, pengar och raketer i miljardärsstil">
+            <span>
+              <strong>Spendera Elon Musks Pengar</strong>
+              <small>Köp Big Macs, raketer, öar och en Marskoloni.</small>
+              <em>Spela</em>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen clicker-screen" id="clicker-screen" aria-labelledby="clicker-title">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Clicker</p>
+            <h2 id="clicker-title">Pengabanken</h2>
+          </div>
+          <button class="small-button" id="back-button">Spel</button>
+        </header>
+
+        <section class="game-hero bank-hero">
+          <img src="assets/images/pengabanken-hero.svg" alt="Pengabanken med sedlar, valv och guld">
+          <div>
+            <p class="eyebrow">Banken går crazy</p>
+            <h2>Tryck pengar som en maskin</h2>
+            <p>Bygg upp din bank med klick, anställda, specialbonusar, achievements och rebirths.</p>
+          </div>
+        </section>
+
+        <section class="bank-status">
+          <div class="stat-card main-stat">
+            <span>Pengar</span>
+            <strong id="bank-money">0 kr</strong>
+          </div>
+          <div class="stat-card">
+            <span>Per klick</span>
+            <strong id="bank-per-click">1 kr</strong>
+          </div>
+          <div class="stat-card">
+            <span>Per sekund</span>
+            <strong id="bank-per-second">0 kr</strong>
+          </div>
+          <div class="stat-card">
+            <span>Rebirths</span>
+            <strong id="bank-rebirths">0</strong>
+          </div>
+        </section>
+
+        <section class="level-card">
+          <div>
+            <span>Level <strong id="bank-level">1</strong></span>
+            <small id="bank-xp-text">0 / 100 XP</small>
+          </div>
+          <div class="xp-track"><div id="bank-xp-bar"></div></div>
+        </section>
+
+        <div class="bank-layout">
+          <section class="clicker-area" aria-label="Pengabanken klickområde">
+            <button class="cash-button" id="cash-button" aria-label="Klicka på pengasedeln">
+              <span class="cash-bill">
+                <span>100</span>
+                <strong>PENGABANKEN</strong>
+                <span>100</span>
+              </span>
+            </button>
+            <p class="status" id="bank-message">Varje klick ger 1 kr.</p>
+            <div class="active-bonuses" id="active-bonuses"></div>
+
+            <div class="worker-panel">
+              <div>
+                <h3>Anställda</h3>
+                <p><span id="employee-count">0</span> personer jobbar åt banken.</p>
+              </div>
+              <div class="worker-grid" id="employee-grid" aria-label="Anställda på skärmen"></div>
+            </div>
+          </section>
+
+          <aside class="shop bank-shop" aria-label="Pengabanken uppgraderingar">
+            <div class="shop-header">
+              <h3>Uppgraderingar</h3>
+              <button class="small-button danger" id="bank-reset-button">Återställ</button>
+            </div>
+            <div id="upgrade-list"></div>
+          </aside>
+        </div>
+
+        <section class="bank-extra-grid">
+          <section class="shop special-shop">
+            <h3>Specialbonusar</h3>
+            <div id="special-list"></div>
+          </section>
+
+          <section class="rebirth-box bank-rebirth">
+            <h3>Rebirth</h3>
+            <p id="rebirth-info">Låses upp vid 50 000 kr.</p>
+            <button class="rebirth-button" id="rebirth-button" disabled>Rebirth</button>
+          </section>
+        </section>
+
+        <section class="achievements-section">
+          <h3>Achievements</h3>
+          <div class="achievement-grid" id="achievement-grid"></div>
+        </section>
+      </section>
+
+      <section class="screen spend-screen" id="spend-screen" aria-labelledby="spend-title">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Pengaspel</p>
+            <h2 id="spend-title">Spendera Elon Musks Pengar</h2>
+          </div>
+          <button class="small-button" id="spend-back-button">Spel</button>
+        </header>
+
+        <section class="game-hero spend-hero">
+          <img src="assets/images/elon-spend-hero.svg" alt="Lyx, pengar och raketer i miljardärsstil">
+          <div>
+            <p class="eyebrow">Miljardärsvibe</p>
+            <h2>Gör av med en absurd förmögenhet</h2>
+            <p>Köp från Big Macs till Marskolonier och se pengarna rulla ner i realtid.</p>
+          </div>
+        </section>
+
+        <section class="spend-sticky">
+          <section class="money-dashboard" aria-label="Pengastatus">
+            <div class="money-card main-money">
+              <span>Elon Musks Pengar</span>
+              <strong id="remaining-money">$778,100,000,000</strong>
+            </div>
+            <div class="money-card">
+              <span>Totalt spenderat</span>
+              <strong id="spent-money">$0</strong>
+            </div>
+            <div class="money-card">
+              <span>Spenderat</span>
+              <strong id="spent-percent">0.0000%</strong>
+            </div>
+          </section>
+
+          <div class="progress-wrap" aria-label="Progress för spenderade pengar">
+            <div class="progress-bar" id="spend-progress"></div>
+          </div>
+        </section>
+
+        <section class="spend-toolbar" aria-label="Verktyg">
+          <p id="spend-message">Börja spendera. Det finns rätt mycket att göra av med.</p>
+          <div class="toolbar-actions">
+            <select id="sort-select" aria-label="Sortera saker">
+              <option value="cheap">Billigast först</option>
+              <option value="expensive">Dyrast först</option>
+            </select>
+            <button class="small-button danger" id="spend-reset-button">Återställ</button>
+          </div>
+        </section>
+
+        <section class="items-grid" id="items-grid" aria-label="Saker att köpa"></section>
+      </section>
+
+      <section class="screen taste-screen" id="taste-screen" aria-labelledby="taste-title">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Taste quiz</p>
+            <h2 id="taste-title">How Expensive Is Your Taste?</h2>
+          </div>
+          <button class="small-button" id="taste-back-button">Spel</button>
+        </header>
+
+        <section class="taste-hero" id="taste-start">
+          <div class="taste-hero-art" aria-hidden="true">
+            <span>🏎️</span>
+            <span>⌚</span>
+            <span>🏝️</span>
+            <span>👟</span>
+          </div>
+          <div>
+            <p class="eyebrow">Premium taste test</p>
+            <h2>How Expensive Is Your Taste?</h2>
+            <p>Choose your favorites and discover how expensive your taste really is.</p>
+            <div class="taste-actions">
+              <button class="play-button taste-start-button" id="taste-start-button">Start</button>
+              <button class="small-button" id="taste-random-start">Random Choices</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="taste-quiz" id="taste-quiz" hidden>
+          <div class="taste-progress">
+            <span id="taste-step-label">Step 1 / 7</span>
+            <div class="taste-progress-track"><div id="taste-progress-fill"></div></div>
+          </div>
+          <article class="taste-card">
+            <p class="eyebrow" id="taste-category-kicker">Bil</p>
+            <h3 id="taste-question">Choose your favorite car</h3>
+            <div class="taste-options" id="taste-options"></div>
+          </article>
+        </section>
+
+        <section class="taste-result" id="taste-result" hidden>
+          <p class="eyebrow">Result reveal</p>
+          <h2 id="taste-result-title">Premium Energy</h2>
+          <strong id="taste-result-score">0/100</strong>
+          <p id="taste-result-copy"></p>
+          <p class="taste-comment" id="taste-comment"></p>
+          <div class="taste-stat-grid" id="taste-stats"></div>
+          <div class="taste-actions">
+            <button class="small-button" id="taste-again-button">Test Again</button>
+            <button class="small-button" id="taste-share-button">Share Result</button>
+            <button class="small-button" id="taste-random-button">Random Choices</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen flag-screen" id="flag-screen" aria-labelledby="flag-title">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Flag lab</p>
+            <h2 id="flag-title">Make Your Own Flag</h2>
+          </div>
+          <button class="small-button" id="flag-back-button">Spel</button>
+        </header>
+
+        <section class="flag-hero" id="flag-start">
+          <div class="flag-hero-art" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div>
+            <p class="eyebrow">Country creator</p>
+            <h2>Make Your Own Flag</h2>
+            <p>Design your own country flag in seconds.</p>
+            <div class="taste-actions">
+              <button class="play-button taste-start-button" id="flag-start-button">Start</button>
+              <button class="small-button" id="flag-random-start">Random Flag</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="flag-app" id="flag-app" hidden>
+          <aside class="flag-tools">
+            <div class="panel-head">
+              <h3>Flag tools</h3>
+              <button class="small-button" id="flag-random-button">Random</button>
+            </div>
+
+            <div class="color-grid flag-color-grid">
+              <label>Color 1<input id="flag-color-1" type="color" value="#d71920"></label>
+              <label>Color 2<input id="flag-color-2" type="color" value="#ffffff"></label>
+              <label>Color 3<input id="flag-color-3" type="color" value="#0057b8"></label>
+              <label>Color 4<input id="flag-color-4" type="color" value="#ffc857"></label>
+              <label>Color 5<input id="flag-color-5" type="color" value="#101114"></label>
+            </div>
+
+            <label>Layout
+              <select id="flag-layout">
+                <option value="horizontal">Horisontella ränder</option>
+                <option value="vertical">Vertikala ränder</option>
+                <option value="diagonal">Diagonal</option>
+                <option value="nordic">Kors (Nordic style)</option>
+                <option value="solid">Enfärgad</option>
+                <option value="quarters">Delad i 4</option>
+              </select>
+            </label>
+
+            <div class="control-row">
+              <label>Symbol
+                <select id="flag-symbol">
+                  <option value="star">Stjärna</option>
+                  <option value="moon">Måne</option>
+                  <option value="sun">Sol</option>
+                  <option value="crown">Krona</option>
+                  <option value="shield">Sköld</option>
+                  <option value="circle">Cirkel</option>
+                  <option value="triangle">Triangel</option>
+                </select>
+              </label>
+              <label>Placering
+                <select id="flag-position">
+                  <option value="center">Center</option>
+                  <option value="left">Vänster</option>
+                  <option value="right">Höger</option>
+                  <option value="top">Uppe</option>
+                  <option value="corner">Hörn</option>
+                </select>
+              </label>
+            </div>
+
+            <label>Storlek <input id="flag-size" type="range" min="12" max="42" value="24"></label>
+            <label>Rotation <input id="flag-rotation" type="range" min="-180" max="180" value="0"></label>
+
+            <div class="flag-actions">
+              <button class="small-button" id="flag-rate-button">Rate My Flag</button>
+              <button class="small-button" id="flag-country-button">Generate Country</button>
+              <button class="small-button" id="flag-download-button">Download</button>
+              <button class="small-button danger" id="flag-reset-button">Reset</button>
+            </div>
+          </aside>
+
+          <section class="flag-preview-panel">
+            <div class="flag-pole-scene">
+              <div class="flag-preview" id="flag-preview">
+                <div class="flag-symbol" id="flag-symbol-preview">★</div>
+              </div>
+            </div>
+            <div class="flag-info-grid">
+              <article class="rating-card">
+                <h3>Rate Your Flag</h3>
+                <div id="flag-rating">Click Rate My Flag.</div>
+              </article>
+              <article class="rating-card">
+                <h3>Generated Country</h3>
+                <div id="flag-country">Create a nation for your flag.</div>
+              </article>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <section class="screen button-chaos-screen" id="button-chaos-screen" aria-labelledby="button-chaos-title">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Forbidden button</p>
+            <h2 id="button-chaos-title">Don't Click The Button</h2>
+          </div>
+          <button class="small-button" id="button-chaos-back-button">Spel</button>
+        </header>
+
+        <section class="chaos-stage" id="chaos-stage">
+          <div class="chaos-topbar">
+            <span>Klick: <strong id="chaos-count">0</strong></span>
+            <button class="small-button danger" id="chaos-reset-button" hidden>Reset Reality</button>
+          </div>
+          <p class="chaos-warning" id="chaos-message">Seriöst. Klicka inte.</p>
+          <div class="chaos-button-field" id="chaos-button-field">
+            <button class="forbidden-button" id="forbidden-button">DO NOT CLICK</button>
+          </div>
+          <div class="fake-button-zone" id="fake-button-zone" aria-hidden="true"></div>
+          <p class="chaos-subtext" id="chaos-subtext">Det här är ett test av självkontroll.</p>
+        </section>
+      </section>
+
+      <section class="screen timing-screen" id="timing-screen" aria-labelledby="timing-title">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Timing game</p>
+            <h2 id="timing-title">Perfect Timing</h2>
+          </div>
+          <button class="small-button" id="timing-back-button">Spel</button>
+        </header>
+
+        <section class="timing-stage" id="timing-stage">
+          <div class="timing-topbar">
+            <div>
+              <span>Score</span>
+              <strong id="timing-score">0</strong>
+            </div>
+            <div>
+              <span>High Score</span>
+              <strong id="timing-high-score">0</strong>
+            </div>
+            <div>
+              <span>Missar</span>
+              <strong id="timing-misses">0 / 3</strong>
+            </div>
+          </div>
+
+          <div class="timing-result" id="timing-result">Klicka när markören är i mitten.</div>
+
+          <button class="timing-track" id="timing-track" aria-label="Klicka när markören är i mitten">
+            <span class="perfect-zone" id="perfect-zone"></span>
+            <span class="timing-marker" id="timing-marker"></span>
+          </button>
+
+          <button class="timing-hit-button" id="timing-hit-button">KLICK</button>
+
+          <div class="timing-game-over" id="timing-game-over" hidden>
+            <h3>Game Over</h3>
+            <p>Score: <strong id="timing-final-score">0</strong></p>
+            <button class="small-button" id="timing-play-again">Play Again</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen stack-screen" id="stack-screen" aria-labelledby="stack-title">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Stack game</p>
+            <h2 id="stack-title">Stack It</h2>
+          </div>
+          <button class="small-button" id="stack-back-button">Spel</button>
+        </header>
+
+        <section class="stack-stage" id="stack-stage">
+          <div class="stack-hud">
+            <div>
+              <span>Score</span>
+              <strong id="stack-score">0</strong>
+            </div>
+            <div>
+              <span>High Score</span>
+              <strong id="stack-high-score">0</strong>
+            </div>
+            <div>
+              <span>Perfect</span>
+              <strong id="stack-perfects">0</strong>
+            </div>
+            <div>
+              <span>Combo</span>
+              <strong id="stack-combo">0x</strong>
+            </div>
+          </div>
+
+          <div class="stack-message" id="stack-message">Klicka för att släppa blocket.</div>
+          <button class="stack-board" id="stack-board" aria-label="Släpp block">
+            <div class="stack-world" id="stack-world"></div>
+          </button>
+
+          <div class="stack-game-over" id="stack-game-over" hidden>
+            <h3>Game Over</h3>
+            <p>Score: <strong id="stack-final-score">0</strong></p>
+            <p>High Score: <strong id="stack-final-high-score">0</strong></p>
+            <div class="stack-over-actions">
+              <button class="small-button" id="stack-play-again">Play Again</button>
+              <button class="small-button" id="stack-games-button">Back to Games</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen impostor-screen" id="impostor-screen" aria-labelledby="impostor-title">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Partyspel</p>
+            <h2 id="impostor-title">Impostor Word Game</h2>
+          </div>
+          <button class="small-button" id="impostor-back-button">Spel</button>
+        </header>
+
+        <section class="impostor-shell">
+          <div class="impostor-bg-orb orb-one"></div>
+          <div class="impostor-bg-orb orb-two"></div>
+
+          <section class="impostor-view active" id="impostor-start-view">
+            <div class="impostor-hero-card">
+              <p class="eyebrow">Hemligt ord. En bluffare.</p>
+              <h2>Impostor Word Game</h2>
+              <p>Hitta impostorn innan den lurar er.</p>
+              <div class="impostor-actions">
+                <button class="impostor-primary" id="impostor-start-game">Starta spel</button>
+                <button class="impostor-secondary" id="impostor-rules-button">Regler</button>
+                <button class="impostor-secondary" id="impostor-menu-button">Tillbaka till spelmenyn</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="impostor-view" id="impostor-players-view">
+            <div class="impostor-panel">
+              <div class="impostor-panel-head">
+                <div>
+                  <p class="eyebrow">Steg 1</p>
+                  <h3>Lägg till spelare</h3>
+                </div>
+                <span>3-12 spelare</span>
+              </div>
+              <div class="impostor-add-row">
+                <input id="impostor-player-input" type="text" maxlength="18" placeholder="Spelarens namn">
+                <button class="impostor-primary" id="impostor-add-player">Lägg till spelare</button>
+              </div>
+              <p class="impostor-error" id="impostor-player-error" hidden>Minst 3 spelare krävs.</p>
+              <div class="impostor-player-grid" id="impostor-player-list"></div>
+              <div class="impostor-actions">
+                <button class="impostor-secondary" id="impostor-back-start">Till startsidan</button>
+                <button class="impostor-primary" id="impostor-players-next">Fortsätt</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="impostor-view" id="impostor-category-view">
+            <div class="impostor-panel">
+              <div class="impostor-panel-head">
+                <div>
+                  <p class="eyebrow">Steg 2</p>
+                  <h3>Välj kategori</h3>
+                </div>
+                <span id="impostor-player-count">0 spelare</span>
+              </div>
+              <label class="impostor-hint-toggle">
+                <input id="impostor-hint-toggle" type="checkbox">
+                <span>
+                  <strong>Impostor hint</strong>
+                  <small>Vill ni att impostorn ska få en liten ledtråd?</small>
+                </span>
+                <em>Av / På</em>
+              </label>
+              <div class="impostor-category-grid" id="impostor-category-grid"></div>
+              <div class="impostor-actions">
+                <button class="impostor-secondary" id="impostor-category-back">Till spelare</button>
+                <button class="impostor-secondary" id="impostor-random-category">Slumpa kategori</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="impostor-view" id="impostor-role-view">
+            <div class="impostor-panel role-panel" id="impostor-role-panel">
+              <p class="eyebrow">Skicka vidare</p>
+              <p class="role-progress" id="impostor-role-progress">Spelare 1 av 3</p>
+              <p class="impostor-category-badge" id="impostor-role-category">Kategori: -</p>
+              <h3 id="impostor-pass-text">Skicka mobilen till: Spelare</h3>
+              <button class="role-card" id="impostor-role-card" aria-label="Visa roll">
+                <span class="role-card-front">
+                  <strong>?</strong>
+                  <em>Hemlig roll</em>
+                </span>
+                <span class="role-card-back" id="impostor-role-text"></span>
+              </button>
+              <div class="impostor-actions">
+                <button class="impostor-primary" id="impostor-show-role">Visa mitt ord</button>
+                <button class="impostor-secondary" id="impostor-next-role" hidden>Nästa spelare</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="impostor-view" id="impostor-discussion-view">
+            <div class="impostor-panel discussion-panel">
+              <p class="eyebrow">Dags att spela!</p>
+              <h3>Alla säger en ledtråd. Försök hitta impostorn.</h3>
+              <div class="discussion-meta">
+                <span>Kategori: <strong id="impostor-discussion-category">-</strong></span>
+                <span class="timer-display" id="impostor-timer">03:00</span>
+              </div>
+              <div class="impostor-actions">
+                <button class="impostor-primary" id="impostor-start-timer">Starta timer</button>
+                <button class="impostor-secondary" id="impostor-pause-timer">Pausa</button>
+                <button class="impostor-secondary" id="impostor-go-vote">Hoppa till röstning</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="impostor-view" id="impostor-vote-view">
+            <div class="impostor-panel">
+              <div class="impostor-panel-head">
+                <div>
+                  <p class="eyebrow">Röstning</p>
+                  <h3>Vem är impostor?</h3>
+                </div>
+                <span id="impostor-vote-count">0 röster</span>
+              </div>
+              <p class="impostor-category-badge" id="impostor-vote-category">Kategori: -</p>
+              <div class="impostor-vote-grid" id="impostor-vote-list"></div>
+              <div class="impostor-actions">
+                <button class="impostor-primary" id="impostor-reveal-button" hidden>Avslöja impostor</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="impostor-view" id="impostor-result-view">
+            <div class="impostor-panel result-panel">
+              <p class="eyebrow">Resultat</p>
+              <h3 id="impostor-winner-text">Vinnare</h3>
+              <div class="result-grid">
+                <span>Kategori <strong id="impostor-result-category">-</strong></span>
+                <span>Ordet var <strong id="impostor-result-word">-</strong></span>
+                <span>Impostor <strong id="impostor-result-impostor">-</strong></span>
+                <span>Gruppen röstade på <strong id="impostor-result-voted">-</strong></span>
+              </div>
+              <div class="impostor-guess-box" id="impostor-guess-box" hidden>
+                <label>Impostorns gissning
+                  <input id="impostor-guess-input" type="text" placeholder="Skriv ordet">
+                </label>
+                <button class="impostor-secondary" id="impostor-submit-guess">Låt impostorn gissa ordet</button>
+                <p id="impostor-guess-result"></p>
+              </div>
+              <h4>Leaderboard</h4>
+              <div class="leaderboard" id="impostor-leaderboard"></div>
+              <div class="impostor-actions">
+                <button class="impostor-primary" id="impostor-play-again">Spela igen med samma spelare</button>
+                <button class="impostor-secondary" id="impostor-new-match">Ny match</button>
+                <button class="impostor-secondary" id="impostor-result-start">Till startsidan</button>
+                <button class="impostor-secondary" id="impostor-result-menu">Till spelmenyn</button>
+                <button class="impostor-secondary danger" id="impostor-reset-scores">Nollställ poäng</button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <div class="impostor-modal" id="impostor-rules-modal" hidden>
+          <div class="impostor-modal-card">
+            <button class="modal-close" id="impostor-close-rules" aria-label="Stäng regler">×</button>
+            <h3>Regler</h3>
+            <ol>
+              <li>Skriv in alla spelares namn.</li>
+              <li>Välj en kategori.</li>
+              <li>Spelet väljer ett slumpat ord.</li>
+              <li>Alla får se ordet, förutom impostorn.</li>
+              <li>Impostorn måste bluffa.</li>
+              <li>Alla ger ledtrådar.</li>
+              <li>Gruppen röstar på vem som är impostor.</li>
+              <li>Om impostorn blir avslöjad vinner gruppen.</li>
+              <li>Om impostorn inte blir avslöjad vinner impostorn.</li>
+              <li>Om impostorn gissar rätt ord efter att ha blivit avslöjad kan impostorn också vinna.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen kit-screen" id="kit-screen" aria-labelledby="kit-title">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Designstudio</p>
+            <h2 id="kit-title">Kit Creator</h2>
+          </div>
+          <button class="small-button" id="kit-back-button">Spel</button>
+        </header>
+
+        <section class="game-hero kit-hero">
+          <img src="assets/images/kit-creator-hero.svg" alt="Fotbollströjor, stadionljus och designverktyg">
+          <div>
+            <p class="eyebrow">Ultimate kit lab</p>
+            <h2>Designa nästa ikoniska tröja</h2>
+            <p>Välj mode, bygg din klubbidentitet, rate:a designen, spara kits och lås upp mer ju mer du skapar.</p>
+          </div>
+        </section>
+
+        <section class="mode-grid" id="kit-mode-menu" aria-label="Välj Kit Creator mode">
+          <button class="mode-card" data-mode="free"><strong>Free Design Mode</strong><span>Skapa vad du vill utan regler.</span></button>
+          <button class="mode-card" data-mode="career"><strong>Career Mode</strong><span>Starta sportmärke, få fans, coins och sponsorer.</span></button>
+          <button class="mode-card" data-mode="daily"><strong>Daily Challenge</strong><span>Ny lokal utmaning varje dag.</span></button>
+          <button class="mode-card" data-mode="community"><strong>Community Mode</strong><span>Fake top kits, likes och trending.</span></button>
+          <button class="mode-card" data-mode="random"><strong>Random Mode</strong><span>Slumpa fram kits och gör dem bättre.</span></button>
+          <button class="mode-card" data-mode="collection"><strong>Collection Room</strong><span>Sparade kits, trophies och best rated.</span></button>
+        </section>
+
+        <section class="kit-app" id="kit-app">
+          <div class="kit-topline">
+            <div>
+              <p class="eyebrow" id="kit-mode-label">Free Design Mode</p>
+              <h3 id="kit-challenge-title">Skapa vilken tröja du vill</h3>
+            </div>
+            <div class="career-stats">
+              <span>Fans <strong id="kit-fans">0</strong></span>
+              <span>Coins <strong id="kit-coins">0</strong></span>
+              <span>Kits <strong id="kit-created-count">0</strong></span>
+            </div>
+          </div>
+
+          <div class="kit-layout">
+            <aside class="kit-panel controls-panel">
+              <div class="panel-head">
+                <h3>Designverktyg</h3>
+                <button class="small-button" id="kit-random-button">Slumpa</button>
+              </div>
+
+              <label>Klubbnamn<input id="club-name" type="text" value="Sannheim FC"></label>
+              <div class="control-row">
+                <label>Typ<select id="kit-type"><option>Hemma</option><option>Borta</option><option>Tredje</option></select></label>
+                <label>Template<select id="kit-template"><option>Modern slim fit</option><option>Retro fit</option><option>Classic stripes fit</option><option>Streetwear oversized</option><option>Elite match version</option></select></label>
+              </div>
+
+              <div class="color-grid">
+                <label>Huvudfärg<input id="primary-color" type="color" value="#d71920"></label>
+                <label>Sekundär<input id="secondary-color" type="color" value="#ffffff"></label>
+                <label>Detalj<input id="accent-color" type="color" value="#ffc857"></label>
+                <label>Shorts<input id="shorts-color" type="color" value="#101114"></label>
+                <label>Strumpor<input id="socks-color" type="color" value="#d71920"></label>
+              </div>
+
+              <div class="control-row">
+                <label>Mönster<select id="kit-pattern"></select></label>
+                <label>Krage<select id="kit-collar"><option>Rund hals</option><option>V-hals</option><option>Polo-krage</option><option>Modern sportkrage</option></select></label>
+              </div>
+              <div class="control-row">
+                <label>Ärmar<select id="kit-sleeves"><option>Vanliga</option><option>Kontrastfärg</option><option>Stripe sleeves</option><option>Fade sleeves</option></select></label>
+                <label>Brand<select id="kit-brand"><option>Nova</option><option>Striker</option><option>Elite</option><option>Vortex</option><option>Pulse</option></select></label>
+              </div>
+
+              <label>Sponsor<input id="kit-sponsor" type="text" value="SANNHEIM BANK"></label>
+              <div class="control-row">
+                <label>Sponsorstil<select id="sponsor-style"><option>Bold</option><option>Tech</option><option>Classic</option><option>Street</option></select></label>
+                <label>Badge<select id="kit-badge"><option>Shield</option><option>Circle</option><option>Diamond</option><option>Initials</option></select></label>
+              </div>
+              <div class="control-row">
+                <label>Initialer<input id="kit-initials" type="text" maxlength="3" value="SFC"></label>
+                <label>Font<select id="kit-font"><option>Block</option><option>Classic</option><option>Speed</option><option>Street</option></select></label>
+              </div>
+              <div class="control-row">
+                <label>Spelarnamn<input id="player-name" type="text" value="SANNHEIM"></label>
+                <label>Nummer<input id="player-number" type="number" min="0" max="99" value="10"></label>
+              </div>
+            </aside>
+
+            <section class="kit-preview-zone">
+              <div class="kit-actions">
+                <button class="small-button" id="kit-view-button">Visa baksida</button>
+                <button class="small-button" id="kit-player-button">Kit on Player</button>
+                <button class="small-button" id="kit-rate-button">Rate my kit</button>
+                <button class="small-button" id="kit-save-button">Spara kit</button>
+                <button class="small-button" id="kit-download-button">Ladda ner bild</button>
+              </div>
+              <div class="rotation-controls" aria-label="Rotera tröjan">
+                <button class="small-button" data-angle="front">Fram</button>
+                <button class="small-button" data-angle="back">Bak</button>
+                <button class="small-button" data-angle="left">Vänster</button>
+                <button class="small-button" data-angle="right">Höger</button>
+                <button class="small-button" data-angle="iso">Isometrisk</button>
+                <button class="small-button" id="auto-spin-button">Auto Spin</button>
+              </div>
+
+              <h3 id="club-title">Sannheim FC</h3>
+              <div class="kit-stage" id="kit-stage">
+                <div class="stadium-bg" id="stadium-bg"></div>
+                <div class="player-body" id="player-body"></div>
+                <canvas class="kit-canvas" id="kit-canvas" aria-label="3D-preview av fotbollströjan"></canvas>
+                <div class="kit-svg-wrap" id="kit-svg-wrap"></div>
+                <div class="shorts" id="kit-shorts"></div>
+                <div class="socks" id="kit-socks"></div>
+              </div>
+              <p class="status" id="kit-reaction">Clean kit bro</p>
+
+              <div class="rating-card" id="rating-card">
+                <h3>Rate My Kit</h3>
+                <div id="rating-lines"></div>
+              </div>
+            </section>
+
+            <aside class="kit-panel side-panel">
+              <h3>Unlocks</h3>
+              <div id="unlock-list"></div>
+
+              <h3>Collection Room</h3>
+              <div class="saved-kits" id="saved-kits"></div>
+
+              <h3>Marketplace</h3>
+              <div class="market-list" id="market-list"></div>
+            </aside>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <button class="global-home-button" id="global-home-button" type="button" hidden>⌂ Start</button>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true">Sound On</button>
+    <div class="admin-status" id="admin-status" hidden>
+      <strong>Admin Mode Active</strong>
+      <button id="admin-logout-button" type="button">Logga ut</button>
+    </div>
+
+    <div class="modal-backdrop" id="rebirth-modal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="rebirth-title">
+        <h2 id="rebirth-title">Varning</h2>
+        <p>Om du gör rebirth nollställs pengar och uppgraderingar. Du får 1 Rebirth-poäng som ger permanent bonus till all inkomst.</p>
+        <div class="modal-actions">
+          <button class="small-button" id="cancel-rebirth">Avbryt</button>
+          <button class="small-button rebirth-confirm" id="confirm-rebirth">Gör rebirth</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast-zone" id="toast-zone" aria-live="polite"></div>
+    <div class="mega-banner" id="mega-banner" hidden></div>
+
+    <div class="modal-backdrop" id="admin-login-modal" hidden>
+      <section class="modal admin-login-modal" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
+        <h2 id="admin-login-title">Admin Login</h2>
+        <label class="admin-login-label">
+          Admin-kod
+          <input id="admin-code-input" type="password" inputmode="numeric" autocomplete="off" placeholder="Skriv kod">
+        </label>
+        <p class="admin-error" id="admin-error" hidden>Fel kod</p>
+        <div class="modal-actions">
+          <button class="small-button" id="admin-cancel-button" type="button">Avbryt</button>
+          <button class="small-button admin-login-button" id="admin-login-button" type="button">Logga in</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="dev-panel-backdrop" id="dev-panel" hidden>
+      <section class="dev-panel" role="dialog" aria-modal="true" aria-labelledby="dev-panel-title">
+        <div class="dev-panel-head">
+          <div>
+            <p class="eyebrow">Sannheim roadmap</p>
+            <h2 id="dev-panel-title">In Development</h2>
+          </div>
+          <div class="dev-panel-actions">
+            <button class="dev-home-button" id="dev-panel-home" type="button">⌂ Start</button>
+            <button class="dev-close-button" id="dev-panel-close" type="button" aria-label="Stäng kommande spel">×</button>
+          </div>
+        </div>
+        <div class="dev-games-grid" id="dev-games-grid"></div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Pengabanken thumbnail</title>
+  <desc id="desc">A premium bank clicker thumbnail with money and vault glow.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#052316"/><stop offset="1" stop-color="#10111a"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="960" height="540" rx="34" fill="url(#bg)"/>
+  <circle cx="720" cy="250" r="154" fill="#52d273" opacity=".16"/>
+  <text x="480" y="112" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="70" font-weight="900">Pengabanken</text>
+  <rect x="236" y="218" width="488" height="182" rx="28" fill="#52d273" filter="url(#glow)"/>
+  <rect x="278" y="258" width="404" height="102" rx="22" fill="#dff8d9"/>
+  <circle cx="480" cy="309" r="48" fill="#24733f" opacity=".24"/>
+  <text x="480" y="328" text-anchor="middle" fill="#103d25" font-family="Inter,Arial,sans-serif" font-size="58" font-weight="900">KR</text>
+  <path d="M304 224l-60-58M654 224l62-58M304 400l-60 58M654 400l62 58" stroke="#ffc857" stroke-width="13" stroke-linecap="round"/>
+</svg>

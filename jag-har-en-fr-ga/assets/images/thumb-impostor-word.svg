@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Impostor Word Game thumbnail</title>
+  <desc id="desc">A dark blue and purple party game card with secret word cards and an impostor.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#070a1d"/>
+      <stop offset=".55" stop-color="#17133a"/>
+      <stop offset="1" stop-color="#070914"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="960" height="540" rx="34" fill="url(#bg)"/>
+  <circle cx="204" cy="132" r="160" fill="#58c7d8" opacity=".13"/>
+  <circle cx="750" cy="410" r="210" fill="#8b5cf6" opacity=".18"/>
+  <text x="480" y="106" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="58" font-weight="900">Impostor Word Game</text>
+  <g filter="url(#glow)">
+    <rect x="154" y="190" width="206" height="214" rx="24" fill="#111936" stroke="#ffffff" stroke-opacity=".18"/>
+    <rect x="377" y="166" width="206" height="238" rx="24" fill="#58c7d8" stroke="#ffffff" stroke-opacity=".28"/>
+    <rect x="600" y="190" width="206" height="214" rx="24" fill="#201642" stroke="#ffffff" stroke-opacity=".18"/>
+  </g>
+  <text x="257" y="286" text-anchor="middle" fill="#9bb7ff" font-family="Inter,Arial,sans-serif" font-size="32" font-weight="900">ORDET</text>
+  <text x="257" y="334" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="42" font-weight="900">???</text>
+  <text x="480" y="286" text-anchor="middle" fill="#07111e" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="900">HEMLIGT</text>
+  <text x="480" y="340" text-anchor="middle" fill="#07111e" font-family="Inter,Arial,sans-serif" font-size="52" font-weight="900">ORD</text>
+  <text x="703" y="286" text-anchor="middle" fill="#ff8aa5" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="900">IMPOSTOR</text>
+  <circle cx="703" cy="340" r="34" fill="#ff6f91"/>
+  <path d="M684 340h38M703 321v38" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <text x="480" y="462" text-anchor="middle" fill="#ffc857" font-family="Inter,Arial,sans-serif" font-size="38" font-weight="900">HITTA BLUFFAREN</text>
+</svg>

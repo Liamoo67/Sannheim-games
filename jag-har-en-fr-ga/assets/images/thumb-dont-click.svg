@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Don't Click The Button thumbnail</title>
+  <desc id="desc">A glowing red forbidden button with warning shapes.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#4b1020"/>
+      <stop offset="1" stop-color="#100b14"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="960" height="540" rx="34" fill="url(#bg)"/>
+  <g opacity=".18" stroke="#ffcc57" stroke-width="8" fill="none">
+    <path d="M82 96h86v86H82zM760 86l72 42-72 42-72-42zM116 400l46 78 46-78z"/>
+    <path d="M760 374h80M800 334v80"/>
+  </g>
+  <circle cx="480" cy="270" r="154" fill="#ff315d" filter="url(#glow)"/>
+  <circle cx="480" cy="250" r="126" fill="#ef1f4f"/>
+  <circle cx="480" cy="208" r="76" fill="#fff" opacity=".18"/>
+  <circle cx="480" cy="264" r="128" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="10"/>
+  <text x="480" y="248" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="52" font-weight="900">DO NOT</text>
+  <text x="480" y="306" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="52" font-weight="900">CLICK</text>
+  <path d="M180 282c72-44 132-45 180-4M600 280c64-46 126-46 186 0" stroke="#ffcc57" stroke-width="10" stroke-linecap="round" opacity=".5"/>
+</svg>

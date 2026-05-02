@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Spend Elon Musk's Money thumbnail</title>
+  <desc id="desc">Money, rockets and luxury in green and gold.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#06281a"/><stop offset="1" stop-color="#10111a"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="960" height="540" rx="34" fill="url(#bg)"/>
+  <circle cx="760" cy="140" r="190" fill="#52d273" opacity=".15"/>
+  <text x="84" y="120" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="50" font-weight="900">Spend Elon</text>
+  <text x="84" y="178" fill="#ffc857" font-family="Inter,Arial,sans-serif" font-size="50" font-weight="900">Musk's Money</text>
+  <g filter="url(#glow)">
+    <rect x="90" y="260" width="250" height="126" rx="20" fill="#52d273"/>
+    <rect x="116" y="286" width="198" height="74" rx="16" fill="#dff8d9" opacity=".9"/>
+    <text x="214" y="338" text-anchor="middle" fill="#063d24" font-family="Inter,Arial,sans-serif" font-size="48" font-weight="900">$</text>
+  </g>
+  <path d="M642 382l58-218 58 218-58-38z" fill="#fff"/>
+  <path d="M700 164l-36 72h72z" fill="#ff6f91"/>
+  <path d="M666 382c-28 20-50 48-62 84M734 382c28 20 50 48 62 84" stroke="#ffc857" stroke-width="13" stroke-linecap="round"/>
+  <text x="470" y="346" fill="#52d273" font-family="Inter,Arial,sans-serif" font-size="92" font-weight="900">$778B</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Pengabanken hero</title>
+  <desc id="desc">Illustration av bankvalv, sedlar och guld.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#10251b"/>
+      <stop offset="0.55" stop-color="#153f2a"/>
+      <stop offset="1" stop-color="#0f1518"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffdf7a"/>
+      <stop offset="1" stop-color="#f2a900"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="520" rx="42" fill="url(#bg)"/>
+  <circle cx="940" cy="110" r="190" fill="#52d273" opacity=".16"/>
+  <circle cx="190" cy="390" r="220" fill="#ffc857" opacity=".15"/>
+  <rect x="380" y="92" width="440" height="350" rx="46" fill="#202832" stroke="#8fa7a0" stroke-width="12"/>
+  <circle cx="600" cy="268" r="118" fill="#111820" stroke="#58c7d8" stroke-width="18"/>
+  <circle cx="600" cy="268" r="56" fill="#ffc857"/>
+  <path d="M600 140v256M472 268h256M510 178l180 180M690 178 510 358" stroke="#d5f6ff" stroke-width="14" stroke-linecap="round" opacity=".72"/>
+  <g transform="rotate(-12 247 260)">
+    <rect x="95" y="190" width="300" height="132" rx="16" fill="#c8f2c4" stroke="#24733f" stroke-width="10"/>
+    <circle cx="245" cy="256" r="38" fill="#24733f" opacity=".25"/>
+    <text x="245" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="900" fill="#103d25">BANK</text>
+  </g>
+  <g transform="rotate(10 960 306)">
+    <rect x="825" y="238" width="290" height="126" rx="16" fill="#dff8d9" stroke="#24733f" stroke-width="10"/>
+    <circle cx="970" cy="301" r="36" fill="#24733f" opacity=".25"/>
+    <text x="970" y="314" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#103d25">100</text>
+  </g>
+  <g fill="url(#gold)" stroke="#b77700" stroke-width="7">
+    <circle cx="170" cy="105" r="43"/><circle cx="1010" cy="430" r="48"/><circle cx="275" cy="420" r="38"/>
+  </g>
+</svg>
